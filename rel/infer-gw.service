@@ -1,0 +1,13 @@
+[Unit]
+Description=infer-gw: inference gateway in front of the Oregon GPU workers
+After=network-online.target
+Wants=network-online.target
+[Service]
+User=ubuntu
+EnvironmentFile=/etc/infer-gw/env
+Environment=RELEASE_TMP=/tmp HOME=/home/ubuntu
+ExecStart=/opt/infer-gw/bin/gw start
+Restart=always
+RestartSec=3
+[Install]
+WantedBy=multi-user.target
